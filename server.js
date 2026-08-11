@@ -15,7 +15,7 @@ const { notFound, errorHandler } = require('./errorHandler');
 const app = express();
 
 // ---- core middleware ----
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || '*', credentials: true }));
+app.use(cors({ origin: (process.env.CLIENT_ORIGIN || '*').trim(), credentials: true }));
 app.use(express.json({ limit: '1mb' }));
 app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 
